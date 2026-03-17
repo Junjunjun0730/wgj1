@@ -325,28 +325,32 @@ function formatDate(dateString) {
 
 .upload-btn {
   padding: 12px 28px;
-  background: #0071e3;
+  background: #52a4e7;
   color: white;
   border: none;
-  border-radius: 980px;
+  border-radius: 12px;
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
   letter-spacing: -0.3px;
+  box-shadow: 6px 6px 12px rgba(82, 164, 231, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.8);
 }
 
 .upload-btn:hover:not(:disabled) {
-  background: #0077ed;
-  transform: scale(1.02);
+  background: #4a9ad6;
+  box-shadow: 8px 8px 16px rgba(82, 164, 231, 0.4), -8px -8px 16px rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
 }
 
 .upload-btn:active:not(:disabled) {
-  transform: scale(0.98);
+  background: #428fc5;
+  box-shadow: inset 4px 4px 8px rgba(82, 164, 231, 0.3), inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+  transform: translateY(0);
 }
 
 .upload-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
