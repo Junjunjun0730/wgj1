@@ -9,6 +9,7 @@ const chartRef = ref(null)
 let chartInstance = null
 const showUploadModal = ref(false)
 const fileInput = ref(null)
+const barColor = ref('#409EFF')
 
 onMounted(async () => {
   await loadHistory()
@@ -77,7 +78,7 @@ function updateChart(data) {
         borderColor: 'transparent',
         fillerColor: 'rgba(64, 158, 255, 0.2)',
         handleStyle: {
-          color: '#409EFF'
+          color: barColor.value
         }
       },
       {
@@ -99,7 +100,7 @@ function updateChart(data) {
         borderColor: 'transparent',
         fillerColor: 'rgba(64, 158, 255, 0.2)',
         handleStyle: {
-          color: '#409EFF'
+          color: barColor.value
         }
       },
       {
@@ -127,7 +128,7 @@ function updateChart(data) {
         type: 'bar',
         data: frequencies,
         itemStyle: {
-          color: '#409EFF'
+          color: barColor.value
         }
       }
     ]
@@ -190,6 +191,12 @@ async function loadAnalysisResult(taskId) {
     wordStore.setError(error.message)
   } finally {
     wordStore.setLoading(false)
+  }
+}
+
+function updateChartColor() {
+  if (wordStore.currentAnalysisResult) {
+    updateChart(wordStore.currentAnalysisResult.wordFrequencies)
   }
 }
 
@@ -275,6 +282,15 @@ function formatDate(dateString) {
           <div class="info-item">
             <span class="label">唯一词数</span>
             <span class="value">{{ wordStore.currentAnalysisResult.uniqueWords }}</span>
+          </div>
+          <div class="info-item color-selector">
+            <span class="label">图表颜色</span>
+            <input
+              type="color"
+              v-model="barColor"
+              @input="updateChartColor"
+              class="color-input"
+            />
           </div>
         </div>
         <div ref="chartRef" class="chart-container"></div>
@@ -566,10 +582,41 @@ function formatDate(dateString) {
   gap: 8px;
 }
 
+.info-item.color-selector {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 .info-item .label {
   color: #86868b;
   font-size: 14px;
   font-weight: 500;
+}
+
+.color-input {
+  width: 60px;
+  height: 36px;
+  border: 2px solid #e5e5eb;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 14px;
+  transition: all 0.2s;
+  background: white;
+}
+
+.color-input:hover {
+  border-color: #0071e3;
+}
+
+.color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-input::-webkit-color-swatch {
+  border: none;
+  border-radius: 6px;
 }
 
 .info-item .value {
