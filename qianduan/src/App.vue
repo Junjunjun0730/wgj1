@@ -7,7 +7,6 @@ import * as echarts from 'echarts'
 const wordStore = useWordStore()
 const chartRef = ref(null)
 let chartInstance = null
-const showUploadModal = ref(false)
 const fileInput = ref(null)
 const barColor = ref('#409EFF')
 
@@ -115,12 +114,10 @@ function updateChart(data) {
   chartInstance.setOption(option)
 }
 
-function openUploadModal() {
-  showUploadModal.value = true
-}
-
-function closeUploadModal() {
-  showUploadModal.value = false
+function triggerFileUpload() {
+  if (fileInput.value) {
+    fileInput.value.click()
+  }
 }
 
 async function handleFileUpload(event) {
@@ -146,7 +143,6 @@ async function handleFileUpload(event) {
     wordStore.addHistoryRecord(record)
 
     await loadAnalysisResult(uploadResult.taskId)
-    closeUploadModal()
   } catch (error) {
     wordStore.setError(error.message)
   } finally {
@@ -208,9 +204,18 @@ function formatDate(dateString) {
   <div class="container">
     <div class="header">
       <h1>词频统计</h1>
-      <button class="upload-btn" @click="openUploadModal" :disabled="wordStore.loading">
-        {{ wordStore.loading ? '处理中...' : '上传文件' }}
-      </button>
+      <div class="upload-container">
+        <input
+          ref="fileInput"
+          type="file"
+          accept=".txt"
+          @change="handleFileUpload"
+          class="file-input"
+        />
+        <button class="upload-btn" @click="triggerFileUpload" :disabled="wordStore.loading">
+          {{ wordStore.loading ? '处理中...' : '上传文件' }}
+        </button>
+      </div>
     </div>
 
     <div class="error-message" v-if="wordStore.error">
@@ -274,22 +279,6 @@ function formatDate(dateString) {
         <div ref="chartRef" class="chart-container"></div>
         <div v-if="!wordStore.currentAnalysisResult" class="empty-chart">
           选择历史记录或上传文件查看统计结果
-        </div>
-      </div>
-    </div>
-
-    <div v-if="showUploadModal" class="modal-overlay" @click="closeUploadModal">
-      <div class="modal-content" @click.stop>
-        <h3>上传文件</h3>
-        <p>选择要分析的.txt文件</p>
-        <input
-          ref="fileInput"
-          type="file"
-          accept=".txt"
-          @change="handleFileUpload"
-        />
-        <div class="modal-actions">
-          <button class="cancel-btn" @click="closeUploadModal">取消</button>
         </div>
       </div>
     </div>
@@ -359,6 +348,20 @@ function formatDate(dateString) {
 .upload-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.upload-container {
+  position: relative;
+  display: inline-block;
+}
+
+.file-input {
+  position: absolute;
+  width: 0.1px;
+  height: 0.1px;
+  opacity: 0;
+  overflow: hidden;
+  z-index: -1;
 }
 
 .error-message {
@@ -620,106 +623,5 @@ function formatDate(dateString) {
   font-weight: 500;
   background: #fafafa;
   border-radius: 16px;
-}
-
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  animation: fadeIn 0.2s ease;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.modal-content {
-  background: white;
-  padding: 40px;
-  border-radius: 20px;
-  width: 440px;
-  max-width: 90%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-  animation: slideUp 0.3s ease;
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.modal-content h3 {
-  font-size: 24px;
-  font-weight: 600;
-  color: #1d1d1f;
-  margin-bottom: 8px;
-  letter-spacing: -0.5px;
-}
-
-.modal-content p {
-  color: #86868b;
-  margin-bottom: 24px;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.modal-content input[type="file"] {
-  width: 100%;
-  padding: 16px;
-  border: 2px dashed #d2d2d7;
-  border-radius: 12px;
-  margin-bottom: 24px;
-  font-size: 15px;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: #f5f5f7;
-}
-
-.modal-content input[type="file"]:hover {
-  border-color: #0071e3;
-  background: #f0f8ff;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.cancel-btn {
-  padding: 12px 28px;
-  background: #f5f5f7;
-  color: #1d1d1f;
-  border: none;
-  border-radius: 980px;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  letter-spacing: -0.3px;
-}
-
-.cancel-btn:hover {
-  background: #e8e8ed;
 }
 </style>
