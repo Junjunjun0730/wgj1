@@ -115,7 +115,7 @@ function updateChart(data) {
       data: words,
       axisLabel: {
         interval: 0,
-        rotate: 45
+        rotate: 0
       }
     },
     yAxis: {
