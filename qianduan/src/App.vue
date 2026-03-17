@@ -86,28 +86,6 @@ function updateChart(data) {
         xAxisIndex: [0],
         start: 0,
         end: 100
-      },
-      {
-        type: 'slider',
-        show: true,
-        yAxisIndex: [0],
-        left: '3%',
-        right: '4%',
-        top: 'middle',
-        width: 20,
-        start: 0,
-        end: 100,
-        borderColor: 'transparent',
-        fillerColor: 'rgba(64, 158, 255, 0.2)',
-        handleStyle: {
-          color: barColor.value
-        }
-      },
-      {
-        type: 'inside',
-        yAxisIndex: [0],
-        start: 0,
-        end: 100
       }
     ],
     xAxis: {
