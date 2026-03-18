@@ -1,32 +1,15 @@
 package com.itwgj.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.util.List;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class HistoryResponse {
     private List<HistoryRecord> records;
     private Integer total;
-
-    public HistoryResponse() {
-    }
-
-    public HistoryResponse(List<HistoryRecord> records, Integer total) {
-        this.records = records;
-        this.total = total;
-    }
-
-    public List<HistoryRecord> getRecords() {
-        return records;
-    }
-
-    public void setRecords(List<HistoryRecord> records) {
-        this.records = records;
-    }
-
-    public Integer getTotal() {
-        return total;
-    }
-
-    public void setTotal(Integer total) {
-        this.total = total;
-    }
 }
